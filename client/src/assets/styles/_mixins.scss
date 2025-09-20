@@ -1,0 +1,62 @@
+@forward 'breakpoints';
+
+@mixin sm {
+  @media (min-width: $breakpoint-sm) {
+    @content;
+  }
+}
+
+@mixin md {
+  @media (min-width: $breakpoint-md) {
+    @content;
+  }
+}
+
+@mixin lg {
+  @media (min-width: $breakpoint-lg) {
+    @content;
+  }
+}
+
+@mixin xl {
+  @media (min-width: $breakpoint-xl) {
+    @content;
+  }
+}
+
+@mixin xxl {
+  @media (min-width: $breakpoint-2xl) {
+    @content;
+  }
+}
+
+/* Font Sizes */
+
+@mixin font-size($size) {
+  @if $size == 'sm' {
+    font-size: 0.875em; // 14px
+    line-height: 1.25em; // 20px
+  } @else if $size == 'base' {
+    font-size: 1em; // 16px
+    line-height: 1.5em; // 24px
+  } @else if $size == 'lg' {
+    font-size: 1.125em; // 18px
+    line-height: 1.75em; // 28px
+  } @else if $size == 'xl' {
+    font-size: 1.25em; // 20px
+    line-height: 1.75em; // 28px
+  } @else if $size == '2xl' {
+    font-size: 1.5em; // 24px
+    line-height: 2em; // 32px
+  } @else if $size == '3xl' {
+    font-size: 1.875em; // 30px
+    line-height: 2.25em; // 36px
+  } @else if $size == '4xl' {
+    font-size: 2.25em; // 36px
+    line-height: 2.5em; // 40px
+  } @else {
+    // Default or error handling
+    font-size: 1em;
+    line-height: 1.5em;
+  }
+}

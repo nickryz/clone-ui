@@ -1,0 +1,15 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  font-weight: normal;
+}
+
+body {
+  background: var(--color-dark);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  font-size: clamp(16px, 1.2vw, 19px);
+  -webkit-font-smoothing: antialiased;
+}

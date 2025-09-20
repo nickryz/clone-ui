@@ -1,0 +1,27 @@
+:root {
+  --title-size: clamp(5em, 7.5vw, 7.5em);
+
+  --gap: calc(var(--title-size) * 0.2);
+  --col-gap: var(--gap);
+  --row-gap: var(--gap);
+  --container-padding: var(--gap);
+}
+
+// COLORS
+:root {
+  --color-dark-rgb: 0, 21, 20;
+  --color-dark: rgba(var(--color-dark-rgb), 1);
+
+  --color-white-rgb: 255, 255, 255;
+  --color-white: rgba(var(--color-white-rgb), 1);
+
+  --color-gray-rgb: 192, 202, 201;
+  --color-gray: rgba(var(--color-gray-rgb), 1);
+
+  --color-dark-gray: #182b2a;
+}
+
+// TRANSITIONS
+:root {
+  --animation-primary: 0.8s cubic-bezier(0.2, 1.33, 0.25, 1);
+}
