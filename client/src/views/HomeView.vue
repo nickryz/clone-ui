@@ -1,7 +1,7 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import HeroVideoSection from '@/components/blocks/HeroVideoSection.vue'
+</script>
 
 <template>
-  <div v-for="n in 5" style="min-height: 100vh" :key="n">
-    {{ n }}
-  </div>
+  <HeroVideoSection />
 </template>

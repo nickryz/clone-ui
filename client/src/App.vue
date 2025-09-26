@@ -1,29 +1,19 @@
 <script setup lang="ts">
-import { type Component, onMounted, ref } from 'vue'
-import { RouterView } from 'vue-router'
 import ScrollLay from '@/components/app/ScrollLay.vue'
 import MainHeader from '@/components/app/MainHeader.vue'
-import OverlayRoute from '@/components/app/OverlayRoute.vue'
-import { useOverlayStore } from '@/stores/overlay.ts'
+import AnimateRouterWrap from '@/components/app/AnimateRouterWrap.vue'
+import useVh from '@/composables/useVh.ts'
 
-const overlayStore = useOverlayStore()
-
-const overlay = ref<Component | null>(null)
-
-onMounted(() => {
-  if (overlay.value) overlayStore.register(overlay.value)
-})
+useVh()
 </script>
 
 <template>
-  <!-- Smooth Scroll -->
-  <ScrollLay />
-  <!-- Overlay (transition) -->
-  <OverlayRoute ref="overlay" />
-  <!-- Main Content -->
   <MainHeader />
-  <RouterView />
-  <!--  <button @click="onClick" style="position: fixed; z-index: 20000; top: 100px">Click</button>-->
+  <!-- Smooth Scroll -->
+  <ScrollLay>
+    <!-- Main Content -->
+    <AnimateRouterWrap />
+  </ScrollLay>
 </template>
 
 <style></style>

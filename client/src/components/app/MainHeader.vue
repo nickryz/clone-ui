@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
+import SlideText from '@/components/elements/SlideText.vue'
 
 const navList = [
   {
@@ -29,11 +30,8 @@ const navList = [
     <nav>
       <ul class="nav-list">
         <li v-for="nav in navList" :key="nav.title" class="nav-item">
-          <RouterLink :to="nav.href" class="nav-link">
-            <div class="nav-link-inner">
-              <span>{{ nav.title }}</span>
-              <span class="duplicate">{{ nav.title }}</span>
-            </div>
+          <RouterLink :to="nav.href" class="nav-link" activeClass="nav-link--active">
+            <SlideText :text="nav.title" class="nav-text" />
           </RouterLink>
         </li>
       </ul>
@@ -47,7 +45,7 @@ const navList = [
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 10;
+  z-index: 1000000;
   width: 100%;
 }
 
@@ -60,56 +58,12 @@ const navList = [
 }
 
 .nav-link {
-  text-decoration: none;
   color: var(--color-gray);
-  @include font-size('4xl');
-
-  span {
-    line-height: 0.8;
-    padding-top: 0.1em;
-    transform-origin: bottom left;
-    transition:
-      transform var(--animation-primary),
-      color var(--animation-primary);
-
-    &:not(.duplicate) {
-      transform: translateY(0) rotate(0.001deg);
-    }
-
-    &.duplicate {
-      position: absolute;
-      left: 0;
-      transform: translateY(105%) rotate(-15deg);
-      transform-origin: top right;
-      pointer-events: none;
-    }
-  }
-
-  &:hover {
-    color: var(--color-white);
-
-    .nav-link-inner:after {
-      transform: scaleX(1) rotate(0.001deg);
-      background-color: var(--color-white);
-    }
-
-    span {
-      transform: translateY(-105%) rotate(-15deg);
-
-      &.duplicate {
-        transform: translateY(0) rotate(0.001deg);
-      }
-    }
-  }
-}
-
-.nav-link-inner {
+  text-decoration: none;
+  display: block;
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 0.1em 0;
+  line-height: 1;
+  @include font-size('2xl');
 
   &:after {
     content: '';
@@ -121,9 +75,18 @@ const navList = [
     transform: scaleX(0) rotate(0.001deg);
     transform-origin: left center;
     transition:
-      transform var(--animation-primary),
-      background-color var(--animation-primary);
+      transform var(--animation-expo),
+      background-color var(--animation-expo);
     background: var(--color-gray);
+  }
+
+  &:hover:after,
+  &--active:after {
+    transform: scaleX(1) rotate(0.001deg);
+  }
+
+  &:hover:after {
+    background-color: var(--color-white);
   }
 }
 </style>

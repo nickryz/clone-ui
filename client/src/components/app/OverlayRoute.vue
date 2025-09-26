@@ -1,117 +1,99 @@
-<script lang="ts">
-export interface OverlayComponent {
-  show: () => Promise<void>
-  hide: () => Promise<void>
-}
-</script>
-
 <script setup lang="ts">
 import gsap from 'gsap'
-import { nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 
 interface Props {
   stripes?: number
+  duration?: number
+  stagger?: number
 }
 
 const props = withDefaults(defineProps<Props>(), {
   stripes: 5,
+  duration: 0.75,
+  stagger: 0.05,
 })
 
 const stripeElements = ref<HTMLElement | null>(null)
 
-const targetVisible = ref<boolean>(false)
+const status = ref<'hidden' | 'showing' | 'show' | 'hiding'>('hidden')
 
-const gsapContext = gsap.context(() => {})
-let tlShow: null | GSAPTimeline = null
-let tlHide: null | GSAPTimeline = null
-
-let tlShowPromise: null | Promise<void> = null
-let tlHidePromise: null | Promise<void> = null
-
-const gsapDefault = {
-  stagger: 0.05,
-  duration: 0.3,
-}
+let tl: null | gsap.core.Timeline = null
 
 onMounted(() => {
-  gsapContext.add(() => {
-    gsap.set(stripeElements.value, {
-      yPercent: 110,
-      rotation: -6,
-    })
-
-    // Show timeline
-    tlShow = gsap.timeline({ paused: true })
-    tlShow.to(stripeElements.value, {
-      ...gsapDefault,
-      yPercent: 0,
-      rotation: 0,
-    })
-
-    // Hide timeline
-    tlHide = gsap.timeline({ paused: true })
-    tlHide.to(stripeElements.value, {
-      ...gsapDefault,
-      yPercent: -110,
-      rotation: 6,
-    })
-  })
+  tl = initTimeline()
 })
 
 onUnmounted(() => {
-  gsapContext?.revert()
-  tlShow?.kill()
-  tlHide?.kill()
-  tlShowPromise = tlHidePromise = null
+  tl?.revert()
 })
 
-async function show(): Promise<void> {
-  targetVisible.value = true
-  if (tlShowPromise) return tlShowPromise
+function initTimeline(): gsap.core.Timeline {
+  gsap.set(stripeElements.value, { yPercent: 120, rotation: -6, scaleX: 2 })
 
-  await nextTick()
-  await tlHidePromise
+  const tl = gsap.timeline({ paused: true })
 
-  tlShowPromise = new Promise<void>((resolve) => {
-    tlShow?.eventCallback('onComplete', () => {
-      tlShow?.eventCallback('onComplete', null)
-      console.log('show')
-
-      tlShowPromise = null
-      if (!targetVisible.value) hide()
-      resolve()
-    })
-
-    tlShow?.play(0)
+  tl.call(() => {
+    status.value = 'showing'
+  })
+  tl.to(stripeElements.value, {
+    yPercent: 0,
+    duration: props.duration,
+    stagger: props.stagger,
+    rotate: 0.001,
+    scaleX: 1.001,
+    transformOrigin: 'bottom center',
+    ease: 'Expo.easeInOut',
+  })
+  tl.call(() => {
+    status.value = 'show'
+  })
+  tl.addLabel('middle')
+  tl.call(() => {
+    status.value = 'hiding'
+  })
+  tl.to(
+    stripeElements.value,
+    {
+      yPercent: -110,
+      duration: props.duration,
+      stagger: props.stagger,
+      scaleX: 1.5,
+      rotate: 6,
+      ease: 'Expo.easeInOut',
+    },
+    '-=0.25',
+  )
+  tl.call(() => {
+    status.value = 'hidden'
   })
 
-  return tlShowPromise
+  return tl
 }
 
-async function hide(): Promise<void> {
-  targetVisible.value = false
-  if (tlHidePromise) return tlHidePromise
-
-  await nextTick()
-  await tlShowPromise
-
-  tlHidePromise = new Promise<void>((resolve) => {
-    tlHide?.eventCallback('onComplete', () => {
-      tlHide?.eventCallback('onComplete', null)
-      console.log('hide')
-
-      tlHidePromise = null
-      if (targetVisible.value) show()
-      resolve()
+function show(cb: () => void) {
+  if (status.value !== 'hidden') {
+    tl?.eventCallback('onComplete', () => {
+      show(cb)
+      tl?.eventCallback('onComplete', null)
     })
+  } else {
+    tl?.addPause('middle', cb)
+    tl?.play(0)
+  }
+}
 
-    tlHide?.play(0)
+function hide(cb: () => void) {
+  tl?.eventCallback('onComplete', () => {
+    cb()
+    tl?.eventCallback('onComplete', null)
   })
 
-  return tlHidePromise
+  tl?.removePause('middle')
+  tl?.play()
 }
 
-defineExpose<OverlayComponent>({ show, hide })
+defineExpose({ show, hide })
 </script>
 
 <template>

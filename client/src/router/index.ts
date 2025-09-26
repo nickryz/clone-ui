@@ -1,7 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
-import beforeEach from '@/router/beforeEach.ts'
-import afterEach from '@/router/afterEach.ts'
+import { afterEach, beforeEach } from '@/router/routerHooks.ts'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),

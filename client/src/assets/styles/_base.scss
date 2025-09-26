@@ -13,3 +13,14 @@ body {
   font-size: clamp(16px, 1.2vw, 19px);
   -webkit-font-smoothing: antialiased;
 }
+
+.container {
+  margin: 0 auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+  max-width: calc(var(--title-size) * 11);
+}
+
+.screen-height {
+  height: calc(100 * var(--vh));
+}

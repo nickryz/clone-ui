@@ -6,10 +6,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGlobalStore } from '@/stores/global.ts'
 
 const globalStore = useGlobalStore()
-const lenisRef = ref()
+const lenisRef = ref<typeof VueLenis | null>(null)
 
 const update = (time: number) => {
-  lenisRef.value.lenis.raf(time * 1000)
+  lenisRef.value?.lenis.raf(time * 1000)
 }
 
 // if using GSAP ScrollTrigger, remember to register the plugin
@@ -31,13 +31,13 @@ onMounted(() => {
 
 onUnmounted(() => {
   gsap.ticker.remove(update)
-  lenisRef.value.lenis.kill()
+  lenisRef.value?.lenis?.kill()
 })
 
 watch(
   () => globalStore.isScrolling,
   (value) => {
-    const lenis = lenisRef.value.lenis
+    const lenis = lenisRef.value?.lenis
     return value ? lenis?.start() : lenis?.stop()
   },
 )
@@ -45,5 +45,5 @@ watch(
 
 <template>
   <VueLenis root ref="lenisRef" :options="{ autoRaf: false }" />
-  <!-- content -->
+  <slot />
 </template>
